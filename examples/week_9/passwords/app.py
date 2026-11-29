@@ -7,12 +7,12 @@ from argon2 import PasswordHasher
 
 app = Flask(__name__)
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
+
 config = configparser.ConfigParser()
 config.read('secrets.cfg')
 DB_NAME = 'passwords'
 DB_USERNAME = config['secrets']['DB_USERNAME']
 DB_PASSWORD = config['secrets']['DB_PASSWORD']
-PEPPER = config['secrets']['PEPPER']
 
 def get_db():
     db = getattr(g, '_database', None)
@@ -25,15 +25,10 @@ def get_db():
 def query_db(query, args=(), one=False):
     db = get_db()
     cursor = db.execute(query, args)
-    print("query_db")
-    print(cursor)
     rows = cursor.fetchall()
-    print(rows)
     db.commit()
     cursor.close()
     if rows:
-        if one:
-            return rows[0]
         return rows
     return None
 
@@ -44,12 +39,11 @@ def index():
 
 @app.route('/api/signup', methods=['POST'])
 def signup():
-    print(request.data)
     body = request.get_json()
-    print(body)
+    # print(body)
+
     username = body['username']
     password = body['password'] 
-
 
     # TODO: Instead, store a password hashed with a strong algorithm and with a salt and a pepper
     query = "INSERT into users (username, password) VALUES (?, ?)"
@@ -64,9 +58,8 @@ def signup():
 
 @app.route('/api/login', methods=['POST'])
 def login():
-    print(request.data)
     body = request.get_json()
-    print(body)
+    # print(body)
 
     username = body['username']
     password = body['password']
@@ -77,9 +70,6 @@ def login():
         result = query_db(query, (username,), True)
 
         # TODO: Instead, check that password matches its encrypted hash
-        print(result)
-        print(result[0])
-
         if (result and result[0] == password):
             return {}, 200
         return {}, 404

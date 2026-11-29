@@ -31,18 +31,17 @@ You should do your best to keep your database and its contents safe. But
 experience teaches us that human organizations are imperfect at best at keeping
 database contents secure. We need to plan to minimize damage in the not-all-that
 unlikely event that someone is able to steal its contents.
+
 ![Rami Malek as hacker Elliot Alderson from Mr Robot](images/mrrobot.jpg)
 ---
 
 # Password Security
-![Chart of Biggest Data Breaches](images/breaches.jpg)
-## From [CSO Magazine](https://www.csoonline.com/article/2130877/the-biggest-data-breaches-of-the-21st-century.html)
----
+Interactive chart form Information is Beautiful showing the number and size of data breaches over time:
+https://informationisbeautiful.net/visualizations/worlds-biggest-data-breaches-hacks
 
-# Password Security
-Yours truly has been a victim as well. I still get identity monitoring from when
-my forms were stolen in the OPM hack:
-https://en.wikipedia.org/wiki/Office_of_Personnel_Management_data_breach
+You'll see it includes a lot of organizations that should know better, like 
+banks, health insurers, and governemnt agencies. Also technology companies that 
+should be good at security, like Yahoo, Facebook, and Google.
 ---
 
 # Password Security
@@ -52,6 +51,7 @@ project doesn't have anything of value, a large enough list of usernames and
 passwords will have some that also get an attacker access to users' bank
 accounts, credit cards, or email addresses.
 --
+
 As developers we often won't have control over whether the database (or its
 backups!) are stored securely, and it only takes one leak for the data to live
 forever on the internet. There's no way to unring the bell. What we do have
@@ -87,13 +87,20 @@ We'll also include a second kind of salting that's stored on the application
 server and not on the database at all, so it's less likely to be stolen
 alongside the database contents.
 
-## https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+OWASP (the Open Worldwide Application Security Project) has a good summary of 
+best practices for storing passwords securely, including a list of recommended 
+hashing algorithms:
+
+https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
 ---
 
 # Lab: Passwords
 In the `/examples/week_9/passwords` directory we have a simple app that creates
 user accounts with passwords and checks whether a login was successful. Right
-now it is storing passwords in plaintext though. Modify it to:
+now it is storing passwords in plaintext though. 
+
+Modify it to:
+
 - Store hashes created with a strong algorithm
 - Store a unique salt for each row that's used to create the hash
 - Incorporate a pepper stored in a config file
@@ -109,7 +116,6 @@ now it is storing passwords in plaintext though. Modify it to:
 
 class: bigquote
 # Automated Testing
-![Woman from The Onion](images/americanvoices6.jpg)
 > &quot;If my code is wrong, won't my tests just be wrong in the same way?&quot;
 ---
 
@@ -119,20 +125,21 @@ logic a second time. It can work like a form of
 [Rubber Duck Debugging](https://en.wikipedia.org/wiki/Rubber_duck_debugging).
 --
 
-More importantly, we use tests for **time consistency**. They future developers,
+More importantly, we use tests for **time consistency**. Then future developers,
 including future us, make changes and additions to the code with **confidence
 that they're not accidentally breaking something**.
 ---
 
 # Automated Testing
-## As a bonus, automated tests run much faster than conducting tests by hand.
+As a bonus, automated tests run **much faster** than conducting tests by hand.
 ---
 
 # Automated Testing: `pytest`
 There is a testing library called `unittest` built into the Python standard
 library, but the most commonly used framework is an external library called
 `pytest`
-## https://docs.pytest.org/en/latest/
+
+https://docs.pytest.org/en/latest/
 ---
 
 # Adding Tests to Password App
