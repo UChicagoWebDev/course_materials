@@ -124,18 +124,21 @@ least one test fails. Then put it back.
 
 ## Stage 3: Deploy to the cloud
 
-Now put the app on a real server with a public IP address. Pick **one**
-provider:
+Now put the app on a real server with a public IP address. You'll submit
+its public URL (a bare IP address is fine, no domain needed).
 
-- **AWS**: EC2 (https://aws.amazon.com/free/)
-- **Azure**: Virtual Machines. Azure for Students gives credit without a
-  credit card (https://azure.microsoft.com/free/students/)
-- **GCP**: Compute Engine. The free tier includes one small `e2-micro`
-  VM in some US regions (https://cloud.google.com/free)
+**We recommend Azure for Students**
+(https://azure.microsoft.com/free/students/). Sign up with your
+`@uchicago.edu` email to get $100 in credit, with no credit card. Do this
+early: account signup and verification can take up to a day.
+
+AWS (EC2, https://aws.amazon.com/free/) and GCP (Compute Engine,
+https://cloud.google.com/free) also work, but they usually ask for a credit
+card.
 
 Free tiers and credits change often, so read your provider's current terms.
-Pick the smallest instance size, and **stop or delete everything when you're
-done** so you aren't billed.
+**Use the smallest instance size**, and stop or delete the instance after
+this lab is graded so you aren't billed.
 
 ### 3.1 Create the instance
 
@@ -144,8 +147,10 @@ done** so you aren't billed.
 - Create or upload an SSH key pair, and keep the private key somewhere safe
   (`chmod 400` it on Mac or Linux).
 - Allow inbound traffic on port **22** (SSH) and port **8000** (our app). On
-  AWS this is the instance's *security group*. On Azure it's the *network
-  security group*. On GCP it's a *VPC firewall rule*.
+  Azure this is the VM's *network security group*. On AWS it's the instance's
+  *security group*. On GCP it's a *VPC firewall rule*. **This is where most
+  people get stuck.** If gunicorn is running but your browser just spins
+  until it times out, the port probably isn't open.
 - SSH in: `ssh -i path/to/key.pem ubuntu@<public-ip>` (the username depends
   on the image and provider: `ubuntu` on AWS, whatever you chose on Azure and
   GCP).
@@ -211,8 +216,9 @@ Add a `DEPLOYMENT.md` to this folder with:
 - Your `wsgi.py` and `lab9.service` (or nginx config), plus a short list of
   the commands you ran on the server.
 
-Once you've taken the screenshot, stop or delete the instance so it doesn't
-use up your credits.
+Keep the instance running until this lab is graded, then stop or delete it
+so it doesn't use up your credits.
 
-If you can't create a cloud account, run gunicorn on your own machine
-(Mac, Linux, or WSL) and write up which steps you would take on a real server.
+Only if your cloud account doesn't come through in time: run gunicorn on your
+own machine (Mac, Linux, or WSL), and say in `DEPLOYMENT.md` what happened with
+your account and which steps you would take on a real server.
