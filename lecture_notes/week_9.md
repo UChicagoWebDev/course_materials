@@ -94,16 +94,16 @@ hashing algorithms:
 https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
 ---
 
-# Lab: Passwords
-In the `/examples/week_9/passwords` directory we have a simple app that creates
-user accounts with passwords and checks whether a login was successful. Right
-now it is storing passwords in plaintext though. 
+# Lab 9: Passwords
+https://github.com/UChicagoWebDev/course_materials/tree/main/assignments/lab-9
 
-Modify it to:
+We have a simple app that creates user accounts with passwords and checks
+whether a login was successful. Right now it is storing passwords in plaintext
+though.
 
-- Store hashes created with a strong algorithm
-- Store a unique salt for each row that's used to create the hash
-- Incorporate a pepper stored in a config file
+- Stage 1: Store argon2id hashes instead of passwords
+- Stage 2: Add test coverage
+- Stage 3: Deploy it to a cloud VM with gunicorn
 ---
 
 # WebSockets
@@ -143,7 +143,7 @@ https://docs.pytest.org/en/latest/
 ---
 
 # Adding Tests to Password App
-## https://github.com/UChicagoWebDev/course_lectures/tree/master/examples/week_9/passwords_with_tests
+## https://github.com/UChicagoWebDev/course_materials/tree/main/assignments/lab-9
 ---
 
 # Continuous Integration
