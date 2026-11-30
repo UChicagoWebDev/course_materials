@@ -3,7 +3,7 @@ import sqlite3
 
 from flask import Flask, request
 
-from . import db
+import db
 
 
 def create_app(test_config=None):

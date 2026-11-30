@@ -21,11 +21,12 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Create the database, then run the development server:
+Create the database, then run the development server. `flask` finds the
+`create_app()` function in `app.py` on its own:
 
 ```bash
-flask --app passwords init-db
-flask --app passwords run --debug
+flask init-db
+flask run --debug
 ```
 
 Open http://127.0.0.1:5000, sign up a user, and log in. Then look at what
@@ -41,10 +42,10 @@ There's your password, in plain sight.
 
 | File | What it does |
 | --- | --- |
-| `passwords/__init__.py` | `create_app()` builds the Flask app and defines the routes |
-| `passwords/db.py` | Opens the SQLite connection and adds the `init-db` command |
-| `passwords/schema.sql` | Creates the `users` table |
-| `passwords/static/` | The React front end (`index.html`, `script.js`, `style.css`) |
+| `app.py` | `create_app()` builds the Flask app and defines the routes |
+| `db.py` | Opens the SQLite connection and adds the `init-db` command |
+| `schema.sql` | Creates the `users` table |
+| `static/` | The React front end (`index.html`, `script.js`, `style.css`) |
 | `tests/conftest.py` | pytest fixtures: a fresh app and empty database for each test |
 | `tests/test_app.py` | One example test. You'll write the rest |
 
@@ -68,11 +69,11 @@ Change the app so that it never stores a password, only a hash of it.
   `argon2.exceptions.VerifyMismatchError`. Return `401`, not a `500`.
 - An unknown username and a wrong password should get the same response, so
   that an attacker can't use the login form to find out who has an account.
-- Run `flask --app passwords init-db` again to clear out the cleartext rows,
+- Run `flask init-db` again to clear out the cleartext rows,
   sign up a user, and look at the database. You should see something like
   `$argon2id$v=19$m=65536,t=3,p=4$...`.
 
-Answer in a comment at the top of `passwords/__init__.py`:
+Answer in a comment at the top of `app.py`:
 
 1. Sign up two users with the same password. Why are their stored hashes
    different?
@@ -105,17 +106,18 @@ Add tests to `tests/test_app.py` that check:
 - Logging in as a user who doesn't exist returns `401`.
 - The password stored in the database is **not** the cleartext password, and
   starts with `$argon2id$`. (Hint: use the `app` fixture and
-  `with app.app_context():` so you can call `get_db()` in a test.)
+  `with app.app_context():` so you can call `get_db()` from `db.py` in a
+  test.)
 - Two users with the same password get different stored hashes.
 
 Then measure your coverage:
 
 ```bash
 pip install pytest-cov
-pytest --cov=passwords --cov-report=term-missing
+pytest --cov=app --cov=db --cov-report=term-missing
 ```
 
-Get `passwords/__init__.py` to 100% line coverage. The `Missing` column tells
+Get `app.py` to 100% line coverage. The `Missing` column tells
 you which lines no test runs.
 
 Stretch: check that a test would actually catch a bug. Break the app on

@@ -3,8 +3,8 @@ import tempfile
 
 import pytest
 
-from passwords import create_app
-from passwords.db import init_db
+from app import create_app
+from db import init_db
 
 
 @pytest.fixture
