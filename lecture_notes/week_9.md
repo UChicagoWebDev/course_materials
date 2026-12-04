@@ -114,6 +114,12 @@ though.
 - [React useEffect Hook](https://react.dev/reference/react/useEffect) (React Docs)
 ---
 
+# Exercise 9
+
+## Watch Party 5: Live Wire
+https://github.com/UChicagoWebDev/course_materials/tree/main/assignments/exercise-9
+---
+
 class: bigquote
 # Automated Testing
 > &quot;If my code is wrong, won't my tests just be wrong in the same way?&quot;
