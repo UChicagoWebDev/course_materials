@@ -57,5 +57,5 @@ you have each made up, *we expect them to be fairly different from one another.*
   - [ChatGPT](https://openai.com/blog/chatgpt/)
 - AI Image Generators
   - [Dall-E 2](https://openai.com/dall-e-2/)
-  - [Stable Diffusion](https://stablediffusionweb.com/)
+  - [Stable Diffusion](https://yeri.ai/)
   - [Midjourney](https://midjourney.com/)
